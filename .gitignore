@@ -1,0 +1,41 @@
+/.phpunit.cache
+/node_modules
+/public/build
+/public/hot
+/storage/*.key
+/storage/pail
+/vendor
+README_personal.md
+.phpactor.json
+.phpunit.result.cache
+Homestead.json
+Homestead.yaml
+npm-debug.log
+yarn-error.log
+/auth.json
+/.fleet
+/.idea
+/.nova
+/.vscode
+/.zed
+
+# Caly specific
+*.log
+/storage/logs/*.log
+/storage/app/public/*
+myenv.txt
+test.txt
+testroot.txt
+
+# Database backups
+*.sql.gz
+*.sql
+*.dump
+
+# PHP specific
+*.swp
+*.swo
+*~
+
+# Nginx backup files
+*.backup

@@ -1,0 +1,79 @@
+/* Questo stile viene applicato con il tema scuro */
+.my-app-dark {
+  --surface-0: #18181b; /* Grigio scuro */
+  --surface-1: #09090b; /*Grigio-nero */
+  --text-color: #fff;
+}
+.my-app-light {
+  --surface-0: #ffffff; /* Bianco */
+  --surface-1: #f5f5f5; /* Grigio chiaro */
+  --text-color: #334155;
+}
+
+
+body {
+  color: var(--text-color);
+}
+
+.cs-bg {
+  background-color: var(--surface-1);
+}
+
+.cs-navbar {
+  background-color: var(--surface-0);
+}
+
+.cs-footer {
+  background-color: var(--surface-0);
+}
+
+
+.head_title{
+  background-color: rgb(23, 162, 183);
+  font-size: 17px;
+  padding: 7px;
+  color: white;
+}
+
+
+* {
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+
+/* NAVBAR */
+.navbar-fixed {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+/* MAIN */
+.main-content {
+  margin-top: 60px;
+}
+
+/* DASHBOARD */
+@keyframes wiggle {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(-10deg); }
+  50% { transform: rotate(10deg); }
+  75% { transform: rotate(-10deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.hover-effect:hover .icon-wiggle {
+  animation: wiggle 0.5s ease-in-out;
+  color: var(--p-primary-color);
+}
+
+.cursor-not-allowed {
+  cursor: not-allowed;
+}
+
+/* TOASTR */
+.p-toast {
+  z-index: 10000 !important;
+}

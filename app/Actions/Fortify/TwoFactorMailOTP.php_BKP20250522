@@ -1,0 +1,84 @@
+<?php
+namespace App\Actions\Fortify;
+
+use GuzzleHttp\Client;
+use Illuminate\Mail\Mailable;
+use Illuminate\Bus\Queueable;
+use Illuminate\Queue\SerializesModels;
+
+class TwoFactorMailOTP extends Mailable
+{
+    use Queueable, SerializesModels;
+
+    public $otp;
+    public $user;
+
+    public function __construct($user, $otp)
+    {
+        $this->otp = $otp;
+        $this->user = $user;
+    }
+
+    public function build()
+    {
+        return $this->subject('Il tuo codice OTP')
+                    ->view('auth.emailotp')
+                    ->with(['otp' => $this->otp]);
+    }
+
+    // Metodo per inviare la mail tramite Microsoft Graph
+    public function sendViaGraph()
+    {
+        // Ottieni il token di accesso per l'API di Microsoft Graph
+        $accessToken = $this->getAccessToken();
+
+        // Crea il corpo della mail
+        $mailData = [
+            'message' => [
+                'subject' => 'Il tuo codice OTP',
+                'body' => [
+                    'contentType' => 'Text',
+                    'content' => "Il tuo codice OTP è: {$this->otp}",
+                ],
+                'toRecipients' => [
+                    [
+                        'emailAddress' => [
+                            'address' => $this->user->email,
+                        ],
+                    ],
+                ],
+            ],
+        ];
+
+        // Usa Guzzle per inviare la richiesta HTTP
+        $client = new Client();
+        $response = $client->post('', [
+            'headers' => [
+                'Authorization' => 'Bearer ' . $accessToken,
+                'Content-Type' => 'application/json',
+            ],
+            'json' => $mailData,
+        ]);
+
+        // Puoi anche gestire la risposta per controllare il successo o errore
+        return json_decode($response->getBody()->getContents(), true);
+    }
+
+    // Ottieni il token di accesso per autenticarsi con Microsoft Graph
+    private function getAccessToken()
+    {
+        $client = new Client();
+        $response = $client->post('https://login.microsoftonline.com/' . env('MICROSOFT_TENANT_ID') . '/oauth2/v2.0/token', [
+            'form_params' => [
+                'client_id' => env('MICROSOFT_CLIENT_ID'),
+                'client_secret' => env('MICROSOFT_CLIENT_SECRET'),
+                'scope' => 'https://graph.microsoft.com/.default',
+                'grant_type' => 'client_credentials',
+            ],
+        ]);
+
+        $body = json_decode($response->getBody(), true);
+        return $body['access_token'];
+    }
+}
+
